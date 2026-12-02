@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: food-app
+  labels:
+    app: food-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: food-app
+  template:
+    metadata:
+      labels:
+        app: food-app
+    spec:
+      containers:
+        - name: food-app
+          image: cihanalbora/food-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 9003
+
+          env:
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: secret
+                  key: postgresql-username
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret
+                  key: postgresql-password
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: configmap
+                  key: food_db_url
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: food-service
+spec:
+  ports:
+    - protocol: TCP
+      port: 9003
+      targetPort: 9003
+  selector:
+    app: food-app

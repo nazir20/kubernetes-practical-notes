@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap
+data:
+  restaurant_db_url: jdbc:postgresql://${POSTGRESQL_RDS_URL}/${DATABASE_NAME}
+  food_db_url: jdbc:postgresql:/${POSTGRESQL_RDS_URL}/${DATABASE_NAME}
+  user_db_url: jdbc:postgresql://${POSTGRESQL_RDS_URL}/${DATABASE_NAME}
+  order_db_url: ${MONGODB_ATLAS_URL}
+  eureka_service_address: http://eureka-0.eureka-service:8761/eureka
